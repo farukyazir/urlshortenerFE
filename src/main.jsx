@@ -6,7 +6,7 @@ import { Provider } from 'react-redux'
 import "react-toastify/dist/ReactToastify.css";
 import axios from 'axios'
 import store from './reduxStore/store.js'
-axios.defaults.baseURL = "http://localhost:4000/api";
+axios.defaults.baseURL = "https://urlshortenerbe-v3a4.onrender.com/api";
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
