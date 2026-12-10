@@ -5,11 +5,13 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import * as yup from "yup";
-
+import { useDispatch, useSelector } from "react-redux";
+import { setLoading } from "../reducSlice/authSlice";
 const ResetPassword = () => {
-  const navigate = useNavigate()
+  const dispatch = useDispatch();
+  const loading = useSelector((state) => state.auth.loading);
+  const navigate = useNavigate();
   const { token } = useParams();
-
 
   const formik = useFormik({
     initialValues: {
@@ -17,32 +19,36 @@ const ResetPassword = () => {
       confirmpassword: "",
     },
     validationSchema: yup.object({
-      newpassword:yup
-        .string()
-        .required("Password is Required"),
+      newpassword: yup.string().required("Password is Required"),
       confirmpassword: yup
         .string()
         .required("password is required")
         .oneOf([yup.ref("newpassword")], "password does not match"),
     }),
     onSubmit: async (values) => {
-      try {
-        const response = await axios.put(
-          `/changepassword/${token}`,
-          { newpassword: values.newpassword }
-        );
-        
-        toast.success(response.data.message);
-        navigate("/login")
+      dispatch(setLoading(true));
 
+      try {
+        const response = await axios.put(`/changepassword/${token}`, {
+          newpassword: values.newpassword,
+        });
+
+        toast.success(response.data.message);
+        navigate("/login");
       } catch (error) {
         toast.error(error?.response?.data?.message || "server failed");
+        dispatch(setLoading(false));
       }
     },
   });
 
   return (
     <div className="resetpass_container">
+      {loading && (
+        <div className="loading_overlay">
+          <div className="loader"></div>
+        </div>
+      )}
       <div className="resetpass_card">
         <div className="resetpass_header">
           <h1 className="resetpass_title">Reset Password</h1>
@@ -73,9 +79,7 @@ const ResetPassword = () => {
             />
             {formik.touched.confirmpassword &&
               formik.errors.confirmpassword && (
-                <p className="error.message">
-                  {formik.errors.confirmpassword}
-                </p>
+                <p className="error.message">{formik.errors.confirmpassword}</p>
               )}
           </div>
 
