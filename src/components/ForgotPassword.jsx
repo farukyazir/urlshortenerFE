@@ -21,7 +21,7 @@ const ForgotPassword = () => {
       .email("Invalid Email")
     }),
     onSubmit:async(values)=>{
-      setLoading(true)
+      dispatch(setLoading(true))
       try {
         const response = await axios.post("/forgotpassword",values)
         toast.success(response.data.message)
@@ -29,7 +29,7 @@ const ForgotPassword = () => {
       } catch (error) {
         toast.error(error?.response?.data?.message || "request failed")
       }finally{
-        setLoading(false)
+        dispatch(setLoading(false))
       }
     }
   })

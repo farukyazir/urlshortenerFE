@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setLoading } from "../reducSlice/authSlice";
 const ResetPassword = () => {
   const dispatch = useDispatch();
-  const loading = useSelector((state) => state.auth.loading);
+  const {loading }= useSelector((state) => state.auth);
   const navigate = useNavigate();
   const { token } = useParams();
 
@@ -37,6 +37,7 @@ const ResetPassword = () => {
         navigate("/login");
       } catch (error) {
         toast.error(error?.response?.data?.message || "server failed");
+      }finally{
         dispatch(setLoading(false));
       }
     },
@@ -85,7 +86,7 @@ const ResetPassword = () => {
 
           <div className="resetpass_btn_box">
             <button className="resetpass_submit_btn" type="submit">
-              <RefreshCw className="resetpass_refresh_icon" size={15} />
+            
               Reset Password
             </button>
           </div>
