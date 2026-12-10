@@ -13,19 +13,20 @@
   background-color:#E9F8F0;
 }
 .register_form_container{
-  height: 100%;
+  height: 100vh;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 20px;
-  margin: 40px;
+  
   border-radius: 10px;  
 }
 .logo_image{
   width: 100%;
 }
 .register_left{
-  width: 50%;
+  width: 100%;
   background-color: #123B3A;
   height: 100%;
   border-radius: 10px 0px 0px 10px;
@@ -34,7 +35,7 @@
   align-items: center;
 }
 .register_right{
-  width: 50%;
+  width: 100%;
   height: 100%;
   background-color:#16A36A ;
   border-radius: 0px 10px 10px 0px;
@@ -680,21 +681,7 @@
   font-size: 12px;
 }
 
-@media (max-width: 768px) {
-  .register_form_container {
-    flex-direction: column;
-    margin: 10px;
-  }
 
-  .register_left,
-  .register_right {
-    width: 100%;
-  }
-
-  .register_form {
-    width: 90%;
-  }
-}
 
 
 
