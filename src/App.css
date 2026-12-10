@@ -12,7 +12,7 @@
   background-color:#E9F8F0;
 }
 .register_form_container{
-  min-height: 100%;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -22,8 +22,6 @@
 }
 .logo_image{
   width: 100%;
-  max-width: 300px;
-  height: auto;
 }
 .register_left{
   width: 50%;
